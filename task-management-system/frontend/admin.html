@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin · Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-dot"></div><strong>TaskFlow</strong></div>
+      <a class="nav-item active" href="#dashboard">📊 Dashboard</a>
+      <a class="nav-item" href="#users">👥 Users</a>
+      <a class="nav-item" href="#review">📝 Review</a>
+      <div class="spacer"></div>
+      <div class="user-tag" id="userTag">—</div>
+      <button id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h2>Admin Dashboard</h2>
+        <span class="chip review" id="roleChip">admin</span>
+      </div>
+
+      <!-- Stat cards -->
+      <section id="dashboard" class="stat-grid" id="statGrid"></section>
+
+      <!-- Users table -->
+      <section id="users" class="section">
+        <div class="section-header">
+          <h3>Users</h3>
+          <span class="chip low" id="userCount">0</span>
+        </div>
+        <div class="section-body">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th><th>Email</th><th>Role</th>
+                <th>Tasks</th><th>Completed</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Review table -->
+      <section id="review" class="section">
+        <div class="section-header">
+          <h3>Task Review</h3>
+          <div class="filter-bar" style="margin:0;">
+            <select id="statusFilter">
+              <option value="">All statuses</option>
+              <option>Pending</option>
+              <option>Needs Review</option>
+              <option>Completed</option>
+            </select>
+            <input id="searchInput" placeholder="Search by title / user…" />
+          </div>
+        </div>
+        <div class="section-body">
+          <table>
+            <thead>
+              <tr>
+                <th>User</th><th>Task</th><th>Priority</th>
+                <th>Deadline</th><th>Status</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tasksBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Assign task modal -->
+  <div class="modal-backdrop" id="assignModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Assign Task</h3>
+        <button class="close-x" data-close>×</button>
+      </div>
+      <form id="assignForm">
+        <div class="modal-body">
+          <input type="hidden" id="assignTo" />
+          <div class="field"><label>Assign to</label>
+            <div id="assignToName" style="font-weight:600;"></div>
+          </div>
+          <div class="field"><label>Title *</label>
+            <input id="taskTitle" type="text" required /></div>
+          <div class="field"><label>Description</label>
+            <textarea id="taskDesc" rows="3"></textarea></div>
+          <div class="field"><label>Reference Link</label>
+            <input id="taskRef" type="url" placeholder="https://…" /></div>
+          <div class="field"><label>Notes</label>
+            <textarea id="taskNotes" rows="3"></textarea></div>
+          <div style="display:flex; gap:10px;">
+            <div class="field" style="flex:1;"><label>Deadline</label>
+              <input id="taskDeadline" type="date" /></div>
+            <div class="field" style="flex:1;"><label>Priority</label>
+              <select id="taskPriority">
+                <option>Low</option><option selected>Medium</option><option>High</option>
+              </select></div>
+          </div>
+          <div class="msg" id="assignMsg"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary" style="width:auto;">Assign</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Review modal -->
+  <div class="modal-backdrop" id="reviewModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Review Task</h3>
+        <button class="close-x" data-close>×</button>
+      </div>
+      <div class="modal-body" id="reviewBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close>Close</button>
+        <button type="button" class="btn btn-danger" id="rejectBtn">Reject</button>
+        <button type="button" class="btn btn-success" id="approveBtn">Approve</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

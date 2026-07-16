@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Signup · Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <h1>Create your account</h1>
+      <p class="sub">Join the task management workspace.</p>
+
+      <form id="signupForm">
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input id="name" type="text" required placeholder="Jane Doe" />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" required minlength="6" placeholder="At least 6 characters" />
+        </div>
+        <div class="field">
+          <label for="confirm">Confirm Password</label>
+          <input id="confirm" type="password" required minlength="6" />
+        </div>
+        <div class="field">
+          <label for="role">Role</label>
+          <select id="role">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Sign up</button>
+        <div class="msg" id="msg"></div>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="login.html">Login</a>
+      </div>
+
+      <div class="demo-card">
+        <h4>Demo Credentials (for reference)</h4>
+        <strong>Admins</strong>
+        <ul>
+          <li>admin1@taskmanager.com · Admin@123</li>
+          <li>admin2@taskmanager.com · Admin@123</li>
+        </ul>
+        <strong>Users</strong>
+        <ul>
+          <li>alice@taskmanager.com · User@123</li>
+          <li>bob@taskmanager.com · User@123</li>
+          <li>charlie@taskmanager.com · User@123</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+  <script src="signup.js"></script>
+</body>
+</html>

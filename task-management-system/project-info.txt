@@ -1,0 +1,114 @@
+==================================================
+PROJECT INFORMATION
+==================================================
+
+Project Name : Task Management System
+
+Description
+-----------
+A minimal, clean, full-stack web application for assigning, tracking and
+reviewing tasks between admins and users. Built to demonstrate full-stack
+skills for a college mini project or placement interview.
+
+Objective
+---------
+To build a role-based task workflow where admins assign work, users
+submit progress with notes / links / files, and admins approve or reject
+the submission before it is counted as completed.
+
+Workflow
+--------
+Pending -> (user submits) -> Needs Review -> (admin approves) -> Completed
+                                          \-> (admin rejects) -> Pending
+
+Modules
+-------
+1. Authentication (Supabase)
+2. Admin Dashboard (stats, users, assign, review)
+3. User Dashboard (assigned tasks, submit)
+4. Task Review Workflow
+5. File / Image Attachments (Supabase Storage)
+6. Seed Script (demo data)
+
+Technology Stack
+----------------
+Frontend : HTML5, CSS3, Vanilla JavaScript
+Backend  : Node.js, Express.js
+Database : Supabase PostgreSQL
+Auth     : Supabase Authentication
+Storage  : Supabase Storage
+Deploy   : Vercel (frontend) + Render/Railway (backend) + Supabase (DB)
+
+Folder Structure
+----------------
+task-management-system/
+  frontend/   -> HTML / CSS / JS pages
+  backend/    -> Express API + seed
+  sql/        -> Schema, RLS policies, seed SQL
+  README.md
+  project-info.txt
+  .gitignore
+
+Database Design
+---------------
+profiles(id, name, email, role, created_at)
+tasks(id, title, description, reference_link, notes, deadline,
+      status, priority, assigned_to, assigned_by,
+      admin_comment, attachments, created_at, updated_at)
+
+Statuses : Pending | Needs Review | Completed
+Priority : Low | Medium | High
+
+Authentication
+--------------
+Supabase email/password authentication.
+Session persisted in the browser via the Supabase JS SDK.
+Role is stored in the `profiles` table and checked client-side + via RLS.
+
+Features
+--------
+- Login / Signup / Logout / Session persistence
+- Role based redirection (admin -> admin.html, user -> user.html)
+- Admin: dashboard cards, users table, assign task modal, review table
+- User: dashboard cards, task cards, notes textarea, mark completed
+- File / image / link attachments while submitting
+- Row Level Security so users only see their own tasks
+
+Future Scope
+------------
+- Email / push notifications
+- Real time updates (Supabase Realtime)
+- CSV / PDF export reports
+- Charts (Chart.js) for trends
+- Comments thread per task
+
+Deployment
+----------
+Frontend -> Vercel  (root: frontend/)
+Backend  -> Render  (root: backend/, start: npm start)
+Database -> Supabase (hosted)
+
+Demo Accounts
+-------------
+Admins
+  admin1@taskmanager.com  /  Admin@123
+  admin2@taskmanager.com  /  Admin@123
+
+Users
+  alice@taskmanager.com    /  User@123
+  bob@taskmanager.com      /  User@123
+  charlie@taskmanager.com  /  User@123
+
+Demo Instructions
+-----------------
+ 1. Login as Admin (admin1@taskmanager.com)
+ 2. View Dashboard
+ 3. Assign Task to a user
+ 4. Logout
+ 5. Login as User (alice@taskmanager.com)
+ 6. Open the task, add notes / link / file, click "Mark Completed"
+ 7. Logout
+ 8. Login as Admin again
+ 9. Open Task Review section
+10. Approve the task
+11. Dashboard updates automatically (Completed count increases)
