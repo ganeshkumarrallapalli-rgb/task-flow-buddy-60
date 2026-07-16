@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card" style="text-align:center;">
+      <h1>Task Management System</h1>
+      <p class="sub">A minimal role-based task workflow.</p>
+      <div style="display:flex; gap:10px; justify-content:center; margin-top:20px;">
+        <a class="btn btn-primary" href="login.html" style="width:auto;">Login</a>
+        <a class="btn btn-outline" href="signup.html">Sign up</a>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+  <script>
+    // If already logged in, jump straight to the right dashboard.
+    (async () => {
+      const p = await Auth.currentProfile();
+      if (p) location.href = p.role === "admin" ? "admin.html" : "user.html";
+    })();
+  </script>
+</body>
+</html>
