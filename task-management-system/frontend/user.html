@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Tasks · Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-dot"></div><strong>TaskFlow</strong></div>
+      <a class="nav-item active" href="#dashboard">📊 Dashboard</a>
+      <a class="nav-item" href="#tasks">✅ My Tasks</a>
+      <div class="spacer"></div>
+      <div class="user-tag" id="userTag">—</div>
+      <button id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h2>My Dashboard</h2>
+        <span class="chip completed" id="roleChip">user</span>
+      </div>
+
+      <section id="dashboard" class="stat-grid" id="statGrid"></section>
+
+      <section id="tasks" class="section">
+        <div class="section-header">
+          <h3>My Tasks</h3>
+          <div class="filter-bar" style="margin:0;">
+            <select id="statusFilter">
+              <option value="">All</option>
+              <option>Pending</option>
+              <option>Needs Review</option>
+              <option>Completed</option>
+            </select>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="task-grid" id="taskGrid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Submit modal -->
+  <div class="modal-backdrop" id="submitModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="submitTitle">Submit Task</h3>
+        <button class="close-x" data-close>×</button>
+      </div>
+      <form id="submitForm">
+        <div class="modal-body">
+          <input type="hidden" id="submitTaskId" />
+          <div class="field"><label>Description (from admin)</label>
+            <div id="submitDesc" style="font-size:13px; color:var(--muted);"></div></div>
+          <div class="field"><label>Reference Link (from admin)</label>
+            <div id="submitRef" style="font-size:13px;"></div></div>
+          <div class="field"><label>Admin Notes</label>
+            <textarea readonly id="submitAdminNotes" rows="3"></textarea></div>
+
+          <hr style="border:none; border-top:1px solid var(--border); margin:16px 0;" />
+
+          <div class="field"><label>Your Notes / Progress *</label>
+            <textarea id="submitMyNotes" rows="4" required placeholder="Describe your work…"></textarea></div>
+
+          <div class="field"><label>Add Reference Link</label>
+            <input id="submitMyLink" type="url" placeholder="https://…" /></div>
+
+          <div class="field"><label>Attach Images / Files</label>
+            <input id="submitFiles" type="file" multiple accept="image/*,application/pdf,.doc,.docx,.txt,.zip" />
+            <div id="submitFilesList" style="font-size:12px; color:var(--muted); margin-top:6px;"></div>
+          </div>
+
+          <div class="field"><label>Existing Attachments</label>
+            <div id="existingAttachments" class="attachments"></div>
+          </div>
+
+          <div class="msg" id="submitMsg"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close>Cancel</button>
+          <button type="submit" class="btn btn-primary" style="width:auto;">Mark Completed</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+  <script src="user.js"></script>
+</body>
+</html>
