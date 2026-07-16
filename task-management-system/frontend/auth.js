@@ -3,8 +3,8 @@
    Fill in SUPABASE_URL and SUPABASE_ANON_KEY below.
    ===================================================== */
 
-const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
-const SUPABASE_ANON_KEY = "YOUR-ANON-KEY";
+const SUPABASE_URL = "https://jsayzodjzaugtghfjxue.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpzYXl6b2RqemF1Z3RnaGZqeHVlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQxODk1MDQsImV4cCI6MjA5OTc2NTUwNH0.E4IdBvfgD8uCVZg32pawUbX1nCcLPxlpb4tLvprMKao";
 
 // Optional: point at your Express backend (used by the backend variant).
 // Set to "" to talk to Supabase directly from the browser.
