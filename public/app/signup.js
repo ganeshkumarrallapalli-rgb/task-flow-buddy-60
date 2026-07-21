@@ -9,7 +9,7 @@ form.addEventListener("submit", async (e) => {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const confirm = document.getElementById("confirm").value;
-  const role = document.getElementById("role").value;
+  const role = "user";
 
   msgEl.className = "msg";
 
