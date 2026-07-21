@@ -3,11 +3,12 @@ const { admin } = require("../utils/supabase");
 // POST /signup { name, email, password, role }
 exports.signup = async (req, res) => {
   try {
-    const { name, email, password, role } = req.body || {};
+    const { name, email, password } = req.body || {};
     if (!name || !email || !password) {
       return res.status(400).json({ error: "name, email and password are required" });
     }
-    const finalRole = role === "admin" ? "admin" : "user";
+    // Public signup always creates a regular user. Admins are provisioned via seed/SQL.
+    const finalRole = "user";
 
     // Create the auth user (email confirmed so demo works immediately).
     const { data: created, error: cErr } = await admin.auth.admin.createUser({
